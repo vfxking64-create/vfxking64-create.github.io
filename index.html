@@ -543,7 +543,7 @@ async function loadAdminWithdrawals(){
  if(!isAdmin)return;
  el("adminWithdrawList").textContent="Requests लोड हो रही हैं...";
  const {data,error}=await db.from("coin_withdrawals")
- .select("id,user_id,coins,amount_rupees,status,created_at")
+ .select("id,user_id,coins,amount_rupees,upi_id,status,created_at")
  .order("created_at",{ascending:false});
  if(error){el("adminWithdrawList").textContent="Error: "+error.message;return}
  el("adminWithdrawList").replaceChildren();
