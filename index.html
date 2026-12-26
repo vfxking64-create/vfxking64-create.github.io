@@ -617,6 +617,22 @@ startApp();
  el("uploadFile").value="";
  await loadVideos();
 }
+ async function shareWebsite(){
+ const shareData={
+  title:"VIDEO COIN",
+  text:"मेरी VIDEO COIN वेबसाइट देखें।",
+  url:"https://vfxking64-create.github.io/video-coin/"
+ };
+
+ if(navigator.share){
+  try{
+   await navigator.share(shareData);
+  }catch(error){}
+ }else{
+  await navigator.clipboard.writeText(shareData.url);
+  alert("Website Link Copy हो गया!");
+ }
+}
 </script>
 </body>
 </html>
