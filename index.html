@@ -108,6 +108,12 @@ input,select{width:100%;padding:13px;border:1px solid #dce0eb;border-radius:10px
  </div>
  <div class="card">
   <h3>Withdrawal Request</h3>
+  <div style="margin:12px 0">
+  <label>अपनी UPI ID डालें</label>
+  <input id="upiId" type="text" placeholder="example@upi">
+  <button class="secondary" onclick="saveUpi()">💾 UPI ID Save करें</button>
+  <p id="upiMsg" class="muted"></p>
+</div>
   <p class="muted">1000 Coins = ₹100 | न्यूनतम 1000 Coins</p>
   <input id="withdrawCoins" type="number" min="1000" step="1" placeholder="कितने Coins निकालने हैं?">
   <p id="withdrawValue" class="muted">आपको मिलेंगे: ₹0</p>
