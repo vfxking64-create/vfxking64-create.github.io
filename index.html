@@ -555,7 +555,8 @@ async function loadAdminWithdrawals(){
   const card=document.createElement("div");
   card.className="card";
   const details=document.createElement("p");
-  details.textContent="User ID: "+item.user_id;
+  details.textContent="User ID: "+item.user_id+
+" | UPI ID: "+(item.upi_id||"UPI उपलब्ध नहीं");
   const amount=document.createElement("h3");
   amount.textContent=item.coins+" Coins = ₹"+Number(item.amount_rupees).toFixed(2);
   const status=document.createElement("p");
