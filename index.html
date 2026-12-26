@@ -388,6 +388,7 @@ async function deleteVideo(v){
 // USER WALLET
 async function loadWallet(){
  if(!currentUser)return;
+ await loadUpi();
  el("ledgerHistory").textContent="लोड हो रहा है...";
  el("withdrawHistory").textContent="लोड हो रहा है...";
 
@@ -436,6 +437,42 @@ el("withdrawCoins").addEventListener("input",()=>{
 });
 
 async function requestWithdrawal(){
+ async function saveUpi(){
+ if(!currentUser){
+  alert("पहले Login करें");
+  return;
+ }
+
+ const upi=el("upiId").value.trim();
+
+ if(!/^[a-zA-Z0-9._-]+@[a-zA-Z0-9]+$/.test(upi)){
+  el("upiMsg").innerText="सही UPI ID डालें";
+  return;
+ }
+
+ const {error}=await db.from("user_upi_details").upsert({
+  user_id:currentUser.id,
+  upi_id:upi,
+  updated_at:new Date().toISOString()
+ });
+
+ el("upiMsg").innerText=error
+  ? "Error: "+error.message
+  : "UPI ID सफलतापूर्वक Save हो गई!";
+}
+
+async function loadUpi(){
+ if(!currentUser)return;
+
+ const {data,error}=await db.from("user_upi_details")
+  .select("upi_id")
+  .eq("user_id",currentUser.id)
+  .maybeSingle();
+
+ if(!error && data){
+  el("upiId").value=data.upi_id;
+ }
+}
  if(!currentUser){alert("पहले Login करें");return}
  const coins=Number(el("withdrawCoins").value);
  if(!Number.isSafeInteger(coins)||coins<1000){
